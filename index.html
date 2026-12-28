@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>talkbuddy. · Beijing Co-op Social Mandarin World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261228_6" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell mode-split theme-travel">
+
+    <!-- ================================================================
+         A-SIDE: LEARNER IMMERSIVE GAME WORLD & CO-OP QUEST STAGE
+         ================================================================ -->
+    <main class="learner-pane" id="learner-pane">
+      <!-- AAA Scenic Artwork Layer -->
+      <div id="art-backdrop" class="art-backdrop"></div>
+      <div class="art-vignette"></div>
+
+      <!-- Floating Effects Layers -->
+      <div id="burst-layer" class="burst-layer"></div>
+      <div id="xp-toast-container"></div>
+
+      <!-- Top Game HUD -->
+      <header class="game-hud-top">
+        <div class="hud-pill-group">
+          <div class="hud-glass brand-chip">
+            <button onclick="goMap()" class="brand-wordmark" title="Back to Beijing World Map">
+              talkbuddy<span class="brand-dot">.</span>
+            </button>
+            <span id="hud-city-clock" class="city-pill">NYC 9:15 AM ↔ BEIJING 9:15 PM</span>
+          </div>
+        </div>
+
+        <!-- Center World Switcher (Map View) OR Stage Back Pill (Stage View) -->
+        <div id="hud-center-slot" class="hud-glass world-tabs"></div>
+
+        <!-- Right Stats & Copilot Mode Toggle -->
+        <div class="hud-pill-group">
+          <div class="hud-glass stat-badge">
+            <span>🔥 3-Day</span>
+            <span style="opacity:.35">|</span>
+            <span>⭐ <span id="hud-stars">0</span>/36</span>
+            <span style="opacity:.35">|</span>
+            <span>LV.<span id="hud-level">1</span></span>
+          </div>
+          <button id="toggle-copilot-btn" onclick="toggleSplitMode()" class="mode-switch-btn" title="打开/收起大学生 B 面副驾驶导演台">
+            🎛️ 大学生 B 面
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Area (World Map OR Inside Co-op Stage) -->
+      <div id="learner-main" style="flex:1; display:flex; flex-direction:column; min-height:0; position:relative; z-index:10;"></div>
+
+      <!-- Bottom Floating Area (Quest Launch Bar OR Stage Safety Bar) -->
+      <div id="learner-bottom" style="position:relative; z-index:20;"></div>
+    </main>
+
+    <!-- ================================================================
+         B-SIDE: BUDDY COPILOT (Chinese College Student Director Console)
+         ================================================================ -->
+    <aside class="copilot-pane" id="copilot-pane">
+      <div class="copilot-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-weight:800; font-size:14.5px; color:#FFF;">🎬 Buddy 副驾驶导演台</span>
+            <span class="copilot-badge">仅大学生可见</span>
+          </div>
+          <div id="copilot-sync-status" style="font-size:11px; color:#94A3B8; margin-top:2px;">
+            已开启实时双窗联动 · 25 分钟控场辅助
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button onclick="popoutLearnerWindow()" class="dir-btn" style="padding:6px 10px; font-size:11.5px;" title="弹出纯净老外窗口用于 Zoom/Discord 单窗口投屏">
+            📺 Zoom 弹窗
+          </button>
+          <button onclick="setCopilotOpen(false)" class="dir-btn" style="padding:6px 10px; font-size:11.5px;" title="收起教练副驾驶窗口（随时可从右侧浮标唤回）">
+            ✕ 收起
+          </button>
+        </div>
+      </div>
+
+      <div id="copilot-body" class="copilot-body"></div>
+
+      <div class="copilot-footer">
+        <div class="director-btn-grid">
+          <button onclick="toggleZoomCleanMode()" id="btn-zoom-clean" class="dir-btn">
+            🎥 隐藏模拟视频框
+          </button>
+          <button onclick="resetAllProgress()" class="dir-btn">
+            ↺ 重置地图与进度
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Permanent Floating Re-open Handle when Copilot is collapsed (hidden in pure Zoom pop-out window) -->
+  <button id="copilot-floating-handle" onclick="setCopilotOpen(true)" class="copilot-floating-handle" title="打开大学生教练 B 面副驾驶导演台">
+    <span style="font-size:15px;">🎬</span>
+    <span>教练副驾驶</span>
+  </button>
+
+  <script src="data/worlds.js?v=20261228_6"></script>
+  <script src="data/stages_extra.js?v=20261228_6"></script>
+  <script src="app.js?v=20261228_6"></script>
+</body>
+</html>
